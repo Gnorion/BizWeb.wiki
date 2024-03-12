@@ -2,3 +2,4 @@ Welcome to the BizWeb wiki!
 
 [[what is BizVR?]]
 [[Business Decisions]]
+[[Decision Tables]]
