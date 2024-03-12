@@ -1,6 +1,6 @@
 Welcome to the BizWeb wiki!
 
-* [[what is BizVR?]]
+* [[What is BizVR?]]
 * [[Business Decisions]]
 * [[Decision Tables]]
 * [[Logical Correctness]]
