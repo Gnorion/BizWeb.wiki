@@ -1,4 +1,4 @@
-# Deploying Decisions
+# Deploy Decisions
 
 Once you are satisfied that your decision is logically correct and produces the desired results for all possible inputs you can deploy it for execution.
 
