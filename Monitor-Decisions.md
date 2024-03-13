@@ -1,4 +1,4 @@
-# Monitoring Decisions
+# Monitor Decisions
 
 You can see various statistics about the execution of decisions in the server.
 
