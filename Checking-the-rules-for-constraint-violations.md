@@ -8,8 +8,9 @@ Here's an example:
 In this decision there is one decision table (DCM03) that contains the business rules and a second table named "constraints on Color,Age,Category" that contains the constraints.
 
 ![image](https://github.com/Gnorion/BizVR/assets/75703354/681f1a65-fec7-4349-ae3d-0a2634bbc335)
-
 ![image](https://github.com/Gnorion/BizVR/assets/75703354/6dabd153-12da-4841-8049-a8d5972450fa)
+
+
 
 At design time, the validation engine will detect these issues:
 ```
