@@ -2,7 +2,7 @@
 
 ![image](https://github.com/Gnorion/BizVR/assets/75703354/cc40dd1d-7c75-4e93-8d2e-522983851754)
 
-This decision table not cover the following combinations of conditions:
+This decision table does not cover the following combinations of conditions:
 ```
 if length in[0..10] and height>=10 then result not specified 
 if length in(10..20] and height<=10 then result not specified 
