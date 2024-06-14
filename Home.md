@@ -10,4 +10,4 @@ Welcome to the BizWeb wiki!
 * [[Test Cases]]
 * [[Constraints]]
 
-[[A Simple Example]]
+[[A Simple Example Importing and Validating a DMN model]]
