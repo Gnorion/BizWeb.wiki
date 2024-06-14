@@ -9,4 +9,8 @@ Containing decision tables such as this:
 
 Once created, this model can be downloaded as a .dmn file which contains an XML representation of the model.
 
-You can then [[import into the BizVR environment]]. BizVR will analyze the actual dependencies between the tables and redraw the DRD like this
+You can then import into the BizVR environment as follows
+
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/18aef409-a5fe-4b4b-9393-5e844c2334f8)
+
+BizVR will analyze the actual dependencies between the tables and redraw the DRD like this
