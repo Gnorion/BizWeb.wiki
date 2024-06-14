@@ -2,7 +2,7 @@
 BizVR is a cloud based environment for creating, testing, deploying, executing and managing [[Business Decisions]]. 
 
 BizVR allows you to
-1. Model any decision as set of [[decision tables]]                                    
+1. Model any decision as set of [[decision tables]] or import an existing model defined in DMN, Excel or other formats                                    
 1. Check the [[logical correctness]] of the decision tables                   
 1. Create [[test cases]] to prove the results are correct                      
 1. [[Deploy Decisions]] on an execution server                            
