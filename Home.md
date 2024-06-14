@@ -9,3 +9,5 @@ Welcome to the BizWeb wiki!
 * [[Monitor Decisions]]
 * [[Test Cases]]
 * [[Constraints]]
+
+[[A Simple Example]]
