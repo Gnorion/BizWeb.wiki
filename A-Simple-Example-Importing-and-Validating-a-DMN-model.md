@@ -61,9 +61,9 @@ Identifies any values that are set in rule actions but are never tested in any r
 coverage.risk='mediun'
 customer.risk='poor
 ```
-Coverage_risk is set here to 'mediun'
+Coverage_risk is set here to **'mediun'**
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/4635b996-30c1-403b-bd5e-1aba6e6ad000)
 But is later tested for 'medium' in the Overall Risk table:
-And consumer risk is missing the closing quote.
+And consumer risk is missing the closing quote on the value **'poor**.
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/3820804b-9624-4afc-a2dc-42fd2e165fdc)
 
