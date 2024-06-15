@@ -8,7 +8,7 @@ Containing decision tables such as this:
 
 Once created, this model can be downloaded as a .dmn file which contains an XML representation of the model.
 
-You can then import into the BizVR environment as follows
+You can then import into the BizVR environment as follows 
 
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/18aef409-a5fe-4b4b-9393-5e844c2334f8)
 
@@ -25,6 +25,8 @@ And just like DMN you click on a table to see the detailed rules.
 
 # Validating the Model
 Once in BizVR you can run the validator to identify possible issues with the rules.
+You can also use the standalone version of validator and send it your model as DMN or Excel but you won't get all of the functionality of BizVR.
+
 You will see a number of tabs at the bottom as follows
 
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/371d8c77-c369-4de2-8b69-b550b8704e3d)
