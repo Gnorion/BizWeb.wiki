@@ -16,6 +16,12 @@ BizVR will analyze the actual dependencies between the tables and redraw the DRD
 
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/6e9e80f8-ba49-4fcd-8397-4a8093faf0c7)
 
+If you have mistyped any of the values set in one place and tested in another the validator will alert you with messages such as:
+
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/5c936fbe-c270-4df0-b075-7edb8de4af9e)
+
+
+
 The Redundancies tab will tell you if there are rules that can be merged (because they produce the same outcome).
 THe messages will look like this
 
@@ -49,3 +55,6 @@ R1 can be merged with R4 because these conditions
 property.age: <5 and property.construction: ='brick' and property.losses: ='high' 
 can be combined with property.age: <5 and property.construction: ='brick' and property.losses: ='low'
 ```
+If you have mistyped the values set in one place and tested in another, the vaidator will alert you with messages like this
+
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/4635b996-30c1-403b-bd5e-1aba6e6ad000)
