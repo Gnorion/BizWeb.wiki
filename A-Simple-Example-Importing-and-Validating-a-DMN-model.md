@@ -42,4 +42,10 @@ Under the consistency tab you may find warnings about conflicting rules. For exa
 If there were any missing rules you might see messages like this in the Completeness tab
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/3d93f63a-8e74-4b94-bcc6-99a61f69dbd3)
 
-
+The redundancies tab will tell you if there are any rules that can be merged. The messages will look like this:
+```
+Property Risk: (R1): if property.age < 5 and property.construction = 'brick' and property.losses = 'low' then property.risk is 'low' 
+R1 can be merged with R4 because these conditions 
+property.age: <5 and property.construction: ='brick' and property.losses: ='high' 
+can be combined with property.age: <5 and property.construction: ='brick' and property.losses: ='low'
+```
