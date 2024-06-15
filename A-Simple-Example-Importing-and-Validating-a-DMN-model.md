@@ -55,6 +55,12 @@ R1 can be merged with R4 because these conditions
 property.age: <5 and property.construction: ='brick' and property.losses: ='high' 
 can be combined with property.age: <5 and property.construction: ='brick' and property.losses: ='low'
 ```
-If you have mistyped the values set in one place and tested in another, the vaidator will alert you with messages like this
-
+If you have mistyped the values set in one place and tested in another, the vaidator will alert you with messages like this:
+```
+Identifies any values that are set in rule actions but are never tested in any rule conditions
+coverage.risk='mediun'
+customer.risk='poor
+'''
+Coverage_risk is set here to 'mediun'
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/4635b996-30c1-403b-bd5e-1aba6e6ad000)
+But is later tested for 'medium' in the Overall Risk table
