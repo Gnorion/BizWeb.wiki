@@ -7,7 +7,11 @@
 
 
 # Validation Results
-## Summary
+## Summary 
+not available in standalone but it would look something like this
+
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/1c47f0d1-e8e4-401f-ae75-3ba150b07c57)
+
 ## Consistency
 This section primarily will identify any rules that are in conflict.
 Note when working with excel remember that rule 1 is actually row 2 in the spreadsheet (because of the headings)
