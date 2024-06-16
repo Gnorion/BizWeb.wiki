@@ -16,12 +16,6 @@ BizVR will analyze the actual dependencies between the tables and redraw the DRD
 
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/6e9e80f8-ba49-4fcd-8397-4a8093faf0c7)
 
-If you have mistyped any of the values set in one place and tested in another the validator will alert you with messages such as:
-
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/5c936fbe-c270-4df0-b075-7edb8de4af9e)
-
-
-
 The Redundancies tab will tell you if there are rules that can be merged (because they produce the same outcome).
 THe messages will look like this
 
@@ -55,14 +49,16 @@ R1 can be merged with R4 because these conditions
 property.age: <5 and property.construction: ='brick' and property.losses: ='high' 
 can be combined with property.age: <5 and property.construction: ='brick' and property.losses: ='low'
 ```
-If you have mistyped the values set in one place and tested in another, the vaidator will alert you with messages like this:
+If you have mistyped the values set in one place and tested in another, the validator will alert you with messages like this:
 ```
 Identifies any values that are set in rule actions but are never tested in any rule conditions
 coverage.risk='mediun'
 customer.risk='poor
 ```
 Coverage_risk is set here to **'mediun'**
+
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/4635b996-30c1-403b-bd5e-1aba6e6ad000)
+
 But is later tested for 'medium' in the Overall Risk table:
 And consumer risk is missing the closing quote on the value **'poor**.
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/3820804b-9624-4afc-a2dc-42fd2e165fdc)
