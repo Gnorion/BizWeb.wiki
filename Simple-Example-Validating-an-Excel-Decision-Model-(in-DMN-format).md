@@ -28,13 +28,26 @@ when Years In Business[1..5] and Number of Bankruptcies = 1 and Years at Address
 ## Completeness
 This section identifies missing rules. This is not necessarily a problem if your decision does not need to deal with hose combinations of conditions but in general its better design the decision to return some meaningful response to all possible inputs. Even is its just a message saying "invalid input"
 ```
-if Years In Business in[1..5] and Number of Bankruptcies in(0..1) and Years at Address<1 then result not specified in ruleset Financial Stability
+if Years In Business in[1..5] and Number of Bankruptcies in(0..1) and Years at Address<1 
+then result not specified in ruleset Financial Stability
 
-if Type of Construction not('brick','sticks','straw') and Prior Losses<2000 and Age of Property<5 and Property value>=100000 then result not specified in ruleset Property Risk
+if Type of Construction not('brick','sticks','straw') and Prior Losses<2000 and Age of Property<5 and Property value>=100000 
+then result not specified in ruleset Property Risk
 
 
 ```
 ## Redundancy
+This section identifies opportunities to reduce the number of rules by showing rules that can be merged. Even if they can logically be merged, the business may have legitimate reasons for having two separate rules. In such cases you should ensure that the actions differ in some way. Maybe the two rules have different annotations even though their result is the same.
+```
+Property Risk: (R2): if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property < 5 then Property Risk is 'Low'    
+R2 can be merged with R1 because these conditions 
+Type_of_Construction:  ='Brick' and Prior_Losess:  <2000 and Age_of_Property:  <5 
+can be combined with 
+Type_of_Construction:  ='Brick' and Prior_Losess:  >=2000 and Age_of_Property:  <5
+
+```
+In this particular case, prior_losess is irrelevant to the rule
+
 ## Attributes
 ## Input Output
 ## Rules
