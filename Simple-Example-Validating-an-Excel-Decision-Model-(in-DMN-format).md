@@ -12,13 +12,16 @@ This section primarily will identify any rules that are in conflict
 For example
 ```
 VALUE CONFLICT - between R3 and R7
-Attribute Property Risk is set to 'Low' by rule R3 and 'Med' by rule R7 Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property =15
+Attribute Property Risk is set to 'Low' by rule R3 and 'Med' by rule R7 
+when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property =15
 
 VALUE CONFLICT - between R4 and R5
-Attribute Property Risk is set to 'Med' by rule R4 and 'High' by rule R5 when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property =15
+Attribute Property Risk is set to 'Med' by rule R4 and 'High' by rule R5 
+when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property =15
 
 VALUE CONFLICT - between R5 and R6
-Attribute Financial Stability is set to 'Poor' by rule R5 and 'Average' by rule R6 when Years In Business[1..5] and Number of Bankruptcies = 1 and Years at Address =5
+Attribute Financial Stability is set to 'Poor' by rule R5 and 'Average' by rule R6 
+when Years In Business[1..5] and Number of Bankruptcies = 1 and Years at Address =5
 
 
 
