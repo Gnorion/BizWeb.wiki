@@ -2,32 +2,38 @@
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/871366f1-1218-4417-9e41-e20033a9fb7d)
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/986a4383-d3dc-48f2-8328-844acd86dce9)
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/78861bc8-bf4f-4eff-9a52-83d2f3fc3b32)
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/8a828697-1b47-4e2f-9f4b-22e2b1c0a090)
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/b8755990-902b-4abe-b690-7d3049ae87e3)
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/5a35de54-8831-4c7a-9608-66e806cd5e14)
+![image](https://github.com/Gnorion/BizWeb/assets/116698180/52c64f99-873a-4078-be79-f9132a5b7e62)
+
 
 # Validation Results
 ## Summary
 ## Consistency
-This section primarily will identify any rules that are in conflict
+This section primarily will identify any rules that are in conflict.
+Note when working with excel remember that rule 1 is actually row 2 in the spreadsheet (because of the headings)
 For example
 ```
 VALUE CONFLICT - between R3 and R7
 Attribute Property Risk is set to 'Low' by rule R3 and 'Med' by rule R7 
-when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property =15
+when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losses < 2000 and Age of Property =15
 
 VALUE CONFLICT - between R4 and R5
 Attribute Property Risk is set to 'Med' by rule R4 and 'High' by rule R5 
-when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property =15
+when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losses >= 2000 and Age of Property =15
 
 VALUE CONFLICT - between R5 and R6
 Attribute Financial Stability is set to 'Poor' by rule R5 and 'Average' by rule R6 
 when Years In Business[1..5] and Number of Bankruptcies = 1 and Years at Address =5
+```
+## Completeness
+This section identifies missing rules. This is not necessarily a problem if your decision does not need to deal with hose combinations of conditions but in general its better design the decision to return some meaningful response to all possible inputs. Even is its just a message saying "invalid input"
+```
+if Years In Business in[1..5] and Number of Bankruptcies in(0..1) and Years at Address<1 then result not specified in ruleset Financial Stability
 
-
+if Type of Construction not('brick','sticks','straw') and Prior Losses<2000 and Age of Property<5 and Property value>=100000 then result not specified in ruleset Property Risk
 
 
 ```
-## Completeness
 ## Redundancy
 ## Attributes
 ## Input Output
