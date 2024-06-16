@@ -8,6 +8,18 @@
 # Validation Results
 ## Summary
 ## Consistency
+This section primarily will identify any rules that are in conflict
+For example
+```
+VALUE CONFLICT - between R3 and R7
+Attribute Property Risk is set to ''Low' by rule R3 and ''Med' by rule R7 
+when Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property =15
+
+VALUE CONFLICT - between R4 and R5
+Attribute Property Risk is set to 'Med' by rule R4 and 'High' by rule R5 Property value  >=100000 and Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property =15
+
+
+```
 ## Completeness
 ## Redundancy
 ## Attributes
