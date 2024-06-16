@@ -25,6 +25,12 @@ VALUE CONFLICT - between R5 and R6
 Attribute Financial Stability is set to 'Poor' by rule R5 and 'Average' by rule R6 
 when Years In Business[1..5] and Number of Bankruptcies = 1 and Years at Address =5
 ```
+It will also highlight any variables tested in rules that never get set (either as a decision input or as the output of a rule)
+Often this arises due to simple typos in the names and so VV will look for the closest matches. You can use the settings table to control the sensitivity.
+```
+Condition Coverage is tested in a rule but is never set in a rule nor declared as a decision input. How does it get its value?
+Coverage could be input Coverage type with probability 76.19%
+```
 ## Completeness
 This section identifies missing rules. This is not necessarily a problem if your decision does not need to deal with hose combinations of conditions but in general its better design the decision to return some meaningful response to all possible inputs. Even is its just a message saying "invalid input"
 ```
@@ -50,8 +56,27 @@ In this particular case, prior_losess is irrelevant to the rule
 
 ## Attributes
 ## Input Output
+This section will show all the values that the decision is capable of handling as inputs along with any values it will not handle
+For example:
+```
+Values of declared inputs that are handled by the decision
+Industry: = 'Construction', = 'Medical', = 'Retail'
+Values of the decision inputs that are not tested by the rules
+Industry: = other
+```
+Once you add rules to cover those situations they will disappear from the error report.
+## Values
+This section identifies situations where you have set the value of a variable to one thing but test it later for something else.
+For example you set Coverage Liability='Medium' in one rule but then test Coverage Liability ='med' in another.
+It will also do the same if you test for a value but that value is never set in a rule (nor provided as an input)
+```
+Values that are set in rule actions but are never tested in any rule conditions
+Coverage Liability='Medium'
+```
 ## Rules
-This section is just a simplelist of the rules expressed as English IF THEN statements.
+This section is just a simple list of the rules expressed as English IF THEN statements.
+Rules shown in parentheses (R1) indicates the rule is redundant
+Rules shown as R1+R2 indicate the merged rule.
 
 For example
 ```
@@ -63,10 +88,6 @@ Property Risk: R4: if Type of Construction = 'Brick' and Prior Losess >= 2000 an
 Property Risk: R5: if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property >= 15 and Property value >= 100000 then Property Risk is 'High'
 Property Risk: R6: if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property >= 15 and Property value < 100000 then Property Risk is 'Low'
 Property Risk: R7: if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property >= 15 and Property value >= 100000 then Property Risk is 'Med'
-Property Risk: R8: if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property >= 15 and Property value < 100000 then Property Risk is 'Med'
-Property Risk: R9: if Type of Construction = 'Sticks' and Age of Property < 5 then Property Risk is 'Med'
-Property Risk: R10+R11: if Type of Construction = 'Sticks' or = 'Sticks' and Age of Property in [5..15] or >= 15 then Property Risk is 'High'
-Property Risk: (R11): if Type of Construction = 'Sticks' and Age of Property >= 15 then Property Risk is 'High' 
-R11 can be merged with R10 because these conditions Type_of_Construction: ='Sticks' and Age_of_Property: in[5..15] can be combined with Type_of_Construction: ='Sticks' and Age_of_Property: >=15
-Property Risk: R12: if Type of Construction = 'Straw' then Property Risk is 'High'
+
+
 ```
