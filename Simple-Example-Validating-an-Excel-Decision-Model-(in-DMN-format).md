@@ -55,6 +55,19 @@ Type_of_Construction:  ='Brick' and Prior_Losess:  >=2000 and Age_of_Property:  
 In this particular case, prior_losess is irrelevant to the rule
 
 ## Attributes
+This section just lists all the attributes that are used as conditions for rules and which are not outputs from other rules.
+Essentially these are the inputs required for the decision to operate.
+Note: These may or may not match up with what you have shown on your DRD since in excel the DRD and decision tables are not connected in any way.
+```
+Coverage
+Years In Business
+Number of Bankruptcies
+Years at Address
+Type of Construction
+Prior Losses
+Age of Property
+Property value
+```
 ## Input Output
 This section will show all the values that the decision is capable of handling as inputs along with any values it will not handle
 For example:
