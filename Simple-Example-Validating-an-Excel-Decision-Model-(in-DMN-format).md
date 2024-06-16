@@ -51,3 +51,22 @@ In this particular case, prior_losess is irrelevant to the rule
 ## Attributes
 ## Input Output
 ## Rules
+This section is just a simplelist of the rules expressed as English IF THEN statements.
+
+For example
+```
+Property Risk: (R1): if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property < 5 then Property Risk is 'Low' 
+R1 can be merged with R2 because these conditions Type_of_Construction: ='Brick' and Prior_Losess: >=2000 and Age_of_Property: <5 can be combined with Type_of_Construction: ='Brick' and Prior_Losess: <2000 and Age_of_Property: <5
+Property Risk: R2+R1: if Type of Construction = 'Brick' or = 'Brick' and Prior Losess >= 2000 or < 2000 and Age of Property < 5 or < 5 then Property Risk is 'Low'
+Property Risk: R3: if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property in [5..15] then Property Risk is 'Low'
+Property Risk: R4: if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property in [5..15] then Property Risk is 'Med'
+Property Risk: R5: if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property >= 15 and Property value >= 100000 then Property Risk is 'High'
+Property Risk: R6: if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property >= 15 and Property value < 100000 then Property Risk is 'Low'
+Property Risk: R7: if Type of Construction = 'Brick' and Prior Losess < 2000 and Age of Property >= 15 and Property value >= 100000 then Property Risk is 'Med'
+Property Risk: R8: if Type of Construction = 'Brick' and Prior Losess >= 2000 and Age of Property >= 15 and Property value < 100000 then Property Risk is 'Med'
+Property Risk: R9: if Type of Construction = 'Sticks' and Age of Property < 5 then Property Risk is 'Med'
+Property Risk: R10+R11: if Type of Construction = 'Sticks' or = 'Sticks' and Age of Property in [5..15] or >= 15 then Property Risk is 'High'
+Property Risk: (R11): if Type of Construction = 'Sticks' and Age of Property >= 15 then Property Risk is 'High' 
+R11 can be merged with R10 because these conditions Type_of_Construction: ='Sticks' and Age_of_Property: in[5..15] can be combined with Type_of_Construction: ='Sticks' and Age_of_Property: >=15
+Property Risk: R12: if Type of Construction = 'Straw' then Property Risk is 'High'
+```
