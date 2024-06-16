@@ -26,7 +26,7 @@ The Redundancies tab will tell you if there are rules that can be merged (becaus
 THe messages will look like this
 
 
-Unlike the DMN DRD, where you can draw connecting lines even if there is no real dependency, BizVR show true dependencies.
+Unlike the DMN DRD, where you can draw connecting lines even if there is no real dependency, BizVR shows true dependencies.
 When an output of one table is used as the input to another table then BizVR will draw a dependency arrow.
 If the diagram shows unconnected tables then you may have spelled a name wrong. You can also see, more concisely, the inputs and outputs for each table.
 And just like DMN you click on a table to see the detailed rules.
