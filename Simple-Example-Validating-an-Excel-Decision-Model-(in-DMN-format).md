@@ -36,7 +36,7 @@ Condition Coverage is tested in a rule but is never set in a rule nor declared a
 Coverage could be input Coverage type with probability 76.19%
 ```
 ## Completeness
-This section identifies missing rules. This is not necessarily a problem if your decision does not need to deal with hose combinations of conditions but in general its better design the decision to return some meaningful response to all possible inputs. Even is its just a message saying "invalid input"
+This section identifies missing rules. This is not necessarily a problem if your decision does not need to deal with those combinations of conditions but in general its better design the decision to return some meaningful response to all possible inputs. Even is its just a message saying "invalid input"
 ```
 if Years In Business in[1..5] and Number of Bankruptcies in(0..1) and Years at Address<1 
 then result not specified in ruleset Financial Stability
