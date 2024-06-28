@@ -12,3 +12,4 @@ Welcome to the BizWeb wiki!
 
 * [[A Simple Example Importing and Validating a DMN model]]
 * [[Simple Example Validating an Excel Decision Model (in DMN format)]]
+* [[Why You Should Use BizVR to Analyze DMN Models]]
