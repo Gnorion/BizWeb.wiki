@@ -1,5 +1,10 @@
 # What is BizVR?
 BizVR is a cloud based environment for creating, testing, deploying, executing and managing [[Business Decisions]]. 
+BVR has been designed with different objectives, mainly 
+- provide much richer instruction set
+- model at the higher abstraction level
+- incorporate an intelligence to reason about BVR assets (decisions, table, sub-decisions, Ontologies and so on)
+- alleviate the limits of Decision orientation and target much larger audience most notably programmers thus providing a powerful means for application development (very ambitious goal)
 
 BizVR allows you to
 1. Model any decision as set of [[decision tables]] (or import an existing model defined in [[DMN]], [[Excel]] or other formats)                                    
