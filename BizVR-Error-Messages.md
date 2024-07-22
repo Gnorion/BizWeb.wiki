@@ -4,7 +4,7 @@
 Property|Type|Purpose|Example
 -|-|-|-
 SEVERITY    |text|  how serious is the issue |info, warn, error
-TAB         |text|  which tab should the message go in |consistency, completeness, redundancy, attributes, values, input output, statistics, constraints, vocabulary test cases
+TAB         |text|  which tab should the message go in |consistency, completeness, redundancy, attributes, values, input output, statistics, constraints, vocabulary, test cases, dependency
 SUMMARY     |text|  brief statement of the issue| unused input "age"
 GUIDS        |array of guids| you don't care whether its a decision, ruleset, rule, condition or action guid right? you'll just highlight all the guids| ["f6622882-b6af-5cea-81ea-fc237d30ee9c","9524a839-f831-5dcf-9d3d-b0499f2fd6bf"]
 EXPLANATION |array of text|  more details about the issue|variables declared as inputs need to be tested in rules or used as outputs
