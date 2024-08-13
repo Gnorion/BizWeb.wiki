@@ -5,8 +5,14 @@ Suppose you have created this DMN model using any of the available DMN 1.3 model
 
 Containing decision tables such as this:
 
+## Pricing Tier
+![image](https://github.com/user-attachments/assets/25f98da4-a471-4ebb-a11d-6ad1b7cae4bd)
+## Coverage Risk
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/b78c5c57-96a1-49f0-9b7c-43c693c3c516)
-
+## Property Risk
+![image](https://github.com/user-attachments/assets/025c6acc-afae-4ef9-b099-756363bb82a0)
+## Customer Risk
+![image](https://github.com/user-attachments/assets/bb36f1d2-d9da-40eb-b63c-5378ce7e21ab)
 
 # Validating the Model
 Once in BizVR you can run the validator to identify possible issues with the rules.
@@ -14,14 +20,24 @@ You can also use the standalone version of validator and send it your model as D
 
 You will see a number of tabs at the bottom as follows
 
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/371d8c77-c369-4de2-8b69-b550b8704e3d)
+![image](https://github.com/user-attachments/assets/51cb9b8d-d4c5-4f5b-aa6f-0ec05a876014)
 
 Under the consistency tab you may find warnings about conflicting rules. For example
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/2ec0c338-0824-4981-b571-f93b8776d8c3)
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/a0e9ff7b-64dc-4e12-8238-a184d4a16b77)
+```
+W026 WARN: Action value conflict between R3 and R5
+Currently Attribute coverage risk is set to 'medium' by rule R3 and 'mediun' by rule R5. 
+This occurs when peril = 'wind' and type = 'medical'. 
+Review these conditions and either 
+1. eliminate the overlap or 
+2. ensure the actions have the same value
+determine coverage risk: R3: IF peril = 'wind' and type = 'medical' THEN coverage risk='medium'
+determine coverage risk: R5: IF peril = 'wind' and type = 'medical' THEN coverage risk='mediun'
+```
 
 If there were any missing rules you might see messages like this in the Completeness tab
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/3d93f63a-8e74-4b94-bcc6-99a61f69dbd3)
+```
+if bankruptcies=1 and years at current address=5 and years in business<5 then result not specified in ruleset determine customer risk (missing rule)
+```
 
 The redundancies tab will tell you if there are any rules that can be merged. The messages will look like this:
 ```
@@ -36,15 +52,60 @@ Identifies any values that are set in rule actions but are never tested in any r
 coverage.risk='mediun'
 customer.risk='poor
 ```
-Coverage_risk is set here to **'mediun'**
+Coverage_risk is set here to **'mediun'** in the coverage risk table
 
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/4635b996-30c1-403b-bd5e-1aba6e6ad000)
+![image](https://github.com/user-attachments/assets/d5d08ccb-ffb5-4b9e-a8a0-f08e5e04696a)
 
 But is later tested for 'medium' in the Overall Risk table:
-And consumer risk is missing the closing quote on the value **'poor**.
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/3820804b-9624-4afc-a2dc-42fd2e165fdc)
 
-APPENDIX 1 LIST OF RULES IN ENGLISH
+![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
+
+## Testing
+If you test the entre set of tables there are 1728 combinations of values that need to be tested.
+If you test each table separately then you only need to test 79 cases (27+36+12+4)
+Table| Test Cases
+-|-
+All Tables | 1728
+Pricing Tier | 27
+Property Risk |36
+Customer Risk |12
+Coverage Risk | 4
+
+
+
+## APPENDIX 1 SAMPLE TEST CASES (BY TABLE)
+### PRICING TIER
+```
+"test cases": [{"testid": "T1","customer risk": "average","property risk": "medium","coverage risk": "medium", "EXPECTED_ACTION:"B"}]
+```
+### CUSTOMER RISK
+```
+"test cases": [{"testid": "T1","bankruptcies": 2,"years_at_current_address": 5,"years_in_business": 5,"EXPECTED_CUSTOMER_RISK":"poor"}]
+```
+### PROPERTY RISK
+```
+"test cases": [{"testid": "T1","construction": "brick","age": 40,"prior losses": "low","value": "high", "EXPECTED_PROPERTY_RISK" : "medium"}]
+```
+### COVERAGE RISK
+```
+"test cases": [{"testid": "T1","peril": "wolf attack","type": "content", "EXPECTED_COVERAGE_RISK" : "low"}]
+```
+## APPENDIX 2 TEST CASES FOR THE DECISION
+Typical test case. There would be 1727 more like this.
+```
+"test cases": [{"testid": "T2",
+		"peril": "wolf attack",
+		"type": "medial",
+		"bankruptcies": 3,
+		"years at current address": 1,
+		"years in business": 5,
+		"construction": "straw",
+		"age": 25,
+		"prior losses": "high",
+		"value": "high"
+                'EXPECTED_ACTION" : "Reject "}]
+```
+## APPENDIX 3 LIST OF RULES IN ENGLISH
 ```
 determine pricing tier: R1: if customer risk = 'average' and property risk = 'medium' or = 'low' and coverage risk = 'medium' or = 'low' then action is 'B'
 determine pricing tier: R2: if customer risk = 'average' and property risk = 'high' and coverage risk = 'medium' or = 'low' then action is 'C'
@@ -75,84 +136,3 @@ determine coverage risk: R3+R2: if peril = 'wind' or = 'wolf attack' and type = 
 determine coverage risk: R4: if peril = 'wind' and type = 'content' then coverage risk is 'high'
 determine coverage risk: R5: if peril = 'wind' and type = 'medical' then coverage risk is 'mediun'
 ```
-
-APPENDIX 2 LIST OF TEST CASES (BY TABLE)
-FINANCIAL STABILITY
-```
-			"test cases": [
-				{
-					"testid": "T1",
-					"bankruptcies": 2,
-					"years_at_current_address": 5,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T2",
-					"bankruptcies": 2,
-					"years_at_current_address": 5,
-					"years_in_business": 6
-				},
-				{
-					"testid": "T3",
-					"bankruptcies": 2,
-					"years_at_current_address": 6,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T4",
-					"bankruptcies": 2,
-					"years_at_current_address": 6,
-					"years_in_business": 6
-				},
-				{
-					"testid": "T5",
-					"bankruptcies": 1,
-					"years_at_current_address": 5,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T6",
-					"bankruptcies": 1,
-					"years_at_current_address": 5,
-					"years_in_business": 6
-				},
-				{
-					"testid": "T7",
-					"bankruptcies": 1,
-					"years_at_current_address": 6,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T8",
-					"bankruptcies": 1,
-					"years_at_current_address": 6,
-					"years_in_business": 6
-				},
-				{
-					"testid": "T9",
-					"bankruptcies": 0,
-					"years_at_current_address": 5,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T10",
-					"bankruptcies": 0,
-					"years_at_current_address": 5,
-					"years_in_business": 6
-				},
-				{
-					"testid": "T11",
-					"bankruptcies": 0,
-					"years_at_current_address": 6,
-					"years_in_business": 5
-				},
-				{
-					"testid": "T12",
-					"bankruptcies": 0,
-					"years_at_current_address": 6,
-					"years_in_business": 6
-				}
-			]
-```
-
-APPENDIX 3 FULL SET OF TEST CASES FOR THE DECISION
