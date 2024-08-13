@@ -19,7 +19,8 @@ Once in BizVR you can run the validator to identify possible issues with the rul
 You can also use the standalone version of validator and send it your model as DMN or Excel but you won't get all of the functionality of BizVR.
 
 You will see a number of tabs at the bottom as follows
-**NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"**
+
+# **NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"**
 
 ![image](https://github.com/user-attachments/assets/51cb9b8d-d4c5-4f5b-aa6f-0ec05a876014)
 
@@ -61,6 +62,8 @@ But is later tested for 'medium' in the Overall Risk table:
 
 ![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
 
+# WE CAN ALSO ADD MORE EXAMPLES OF VALIDATION OUTPUT ONCE ALL THE SECTIONS ARE VISIBLE IN THE TABS
+
 ## Testing
 If you test the entre set of tables there are 1728 combinations of values that need to be tested.
 If you test each table separately then you only need to test 79 cases (27+36+12+4)
@@ -73,7 +76,7 @@ Customer Risk |12
 Coverage Risk | 4
 
 
-
+# WE CAN ADD MORE COMPREHENSIVE TEST CASES ONCE WE CAN GENERATE AUTOMATICALLY (NEEDS THE INPUTS)
 ## APPENDIX 1 SAMPLE TEST CASES (BY TABLE)
 ### PRICING TIER
 ```
