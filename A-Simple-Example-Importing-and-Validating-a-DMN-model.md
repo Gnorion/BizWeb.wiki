@@ -75,3 +75,84 @@ determine coverage risk: R3+R2: if peril = 'wind' or = 'wolf attack' and type = 
 determine coverage risk: R4: if peril = 'wind' and type = 'content' then coverage risk is 'high'
 determine coverage risk: R5: if peril = 'wind' and type = 'medical' then coverage risk is 'mediun'
 ```
+
+APPENDIX 2 LIST OF TEST CASES (BY TABLE)
+FINANCIAL STABILITY
+```
+			"test cases": [
+				{
+					"testid": "T1",
+					"bankruptcies": 2,
+					"years_at_current_address": 5,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T2",
+					"bankruptcies": 2,
+					"years_at_current_address": 5,
+					"years_in_business": 6
+				},
+				{
+					"testid": "T3",
+					"bankruptcies": 2,
+					"years_at_current_address": 6,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T4",
+					"bankruptcies": 2,
+					"years_at_current_address": 6,
+					"years_in_business": 6
+				},
+				{
+					"testid": "T5",
+					"bankruptcies": 1,
+					"years_at_current_address": 5,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T6",
+					"bankruptcies": 1,
+					"years_at_current_address": 5,
+					"years_in_business": 6
+				},
+				{
+					"testid": "T7",
+					"bankruptcies": 1,
+					"years_at_current_address": 6,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T8",
+					"bankruptcies": 1,
+					"years_at_current_address": 6,
+					"years_in_business": 6
+				},
+				{
+					"testid": "T9",
+					"bankruptcies": 0,
+					"years_at_current_address": 5,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T10",
+					"bankruptcies": 0,
+					"years_at_current_address": 5,
+					"years_in_business": 6
+				},
+				{
+					"testid": "T11",
+					"bankruptcies": 0,
+					"years_at_current_address": 6,
+					"years_in_business": 5
+				},
+				{
+					"testid": "T12",
+					"bankruptcies": 0,
+					"years_at_current_address": 6,
+					"years_in_business": 6
+				}
+			]
+```
+
+APPENDIX 3 FULL SET OF TEST CASES FOR THE DECISION
