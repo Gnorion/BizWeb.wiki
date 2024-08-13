@@ -20,7 +20,7 @@ You can also use the standalone version of validator and send it your model as D
 
 You will see a number of tabs at the bottom as follows
 
-# **NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"**
+# NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"
 
 ![image](https://github.com/user-attachments/assets/51cb9b8d-d4c5-4f5b-aa6f-0ec05a876014)
 
