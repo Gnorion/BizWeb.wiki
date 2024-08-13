@@ -1,27 +1,12 @@
 # A Simple Example Importing and Validating a DMN model
-Suppose you have created this DMN model. 
+Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools (see Appendix for a full list of the rules in English as they might have been specified by a business user in a word document)
 
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/01c366a3-ef36-417e-ab12-0124f818dab6)
+![image](https://github.com/user-attachments/assets/eab47943-c7fe-4499-9ef6-7f06170187e4)
+
 Containing decision tables such as this:
 
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/b78c5c57-96a1-49f0-9b7c-43c693c3c516)
 
-Once created, this model can be downloaded as a .dmn file which contains an XML representation of the model.
-
-You can then import into the BizVR environment as follows 
-
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/18aef409-a5fe-4b4b-9393-5e844c2334f8)
-
-BizVR will analyze the actual dependencies between the tables and redraw the DRD like this
-
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/6e9e80f8-ba49-4fcd-8397-4a8093faf0c7)
-
-Unlike the DMN DRD, where you can draw connecting lines even if there is no real dependency, BizVR shows true dependencies.
-When an output of one table is used as the input to another table then BizVR will draw a dependency arrow.
-If the diagram shows unconnected tables then you may have spelled a name wrong. You can also see, more concisely, the inputs and outputs for each table.
-And just like DMN you click on a table to see the detailed rules.
-
-![image](https://github.com/Gnorion/BizWeb/assets/116698180/76c37061-90fe-462a-ad59-cdea2360de00)
 
 # Validating the Model
 Once in BizVR you can run the validator to identify possible issues with the rules.
@@ -59,3 +44,34 @@ But is later tested for 'medium' in the Overall Risk table:
 And consumer risk is missing the closing quote on the value **'poor**.
 ![image](https://github.com/Gnorion/BizWeb/assets/116698180/3820804b-9624-4afc-a2dc-42fd2e165fdc)
 
+APPENDIX 1 LIST OF RULES IN ENGLISH
+```
+determine pricing tier: R1: if customer risk = 'average' and property risk = 'medium' or = 'low' and coverage risk = 'medium' or = 'low' then action is 'B'
+determine pricing tier: R2: if customer risk = 'average' and property risk = 'high' and coverage risk = 'medium' or = 'low' then action is 'C'
+determine pricing tier: R3: if customer risk = 'average' and property risk = 'high' and coverage risk = 'high' then action is 'Refer'
+determine pricing tier: R4: if customer risk = 'average' and property risk = 'medium' or = 'low' and coverage risk = 'high' then action is 'C'
+determine pricing tier: R5: if customer risk = 'excellent' then action is 'A'
+determine pricing tier: R6: if customer risk = 'poor' then action is 'Reject'
+determine customer risk (missing rule): R1: if bankruptcies > 1 then customer risk is 'poor'
+determine customer risk (missing rule): R2: if bankruptcies = 1 and years at current address > 5 then customer risk is 'average'
+determine customer risk (missing rule): R3: if bankruptcies = 1 and years in business >= 5 then customer risk is 'average'
+determine customer risk (missing rule): R4: if bankruptcies = 1 and years in business < 5 and years at current address < 5 then customer risk is 'poor'
+determine customer risk (missing rule): R5: if bankruptcies < 1 then customer risk is 'excellent'
+determine property risk: (R1): if construction = 'brick' and age < 5 and prior losses = 'low' then property risk is 'low' R1 can be merged with R4 because these conditions construction: ='brick' and age: <5 and prior_losses: ='high' can be combined with construction: ='brick' and age: <5 and prior_losses: ='low'
+determine property risk: R2: if construction = 'brick' and value = 'low' and age > 15 and prior losses = 'low' then property risk is 'low'
+determine property risk: R3: if construction = 'brick' and value = 'high' and age > 15 and prior losses = 'low' then property risk is 'medium'
+determine property risk: R4+R1: if construction = 'brick' or = 'brick' and age < 5 or < 5 and prior losses = 'high' or = 'low' then property risk is 'low'
+determine property risk: R5: if construction = 'brick' and age in [5..15] and prior losses = 'high' then property risk is 'medium'
+determine property risk: R6: if construction = 'brick' and age in [5..15] and prior losses = 'low' then property risk is 'low'
+determine property risk: R7: if construction = 'brick' and value = 'low' and age > 15 and prior losses = 'high' then property risk is 'medium'
+determine property risk: R8: if construction = 'brick' and value = 'high' and age > 15 and prior losses = 'high' then property risk is 'high'
+determine property risk: R9: if construction = 'stick' and age < 5 then property risk is 'medium'
+determine property risk: R10+R11: if construction = 'sticks' or = 'sticks' and age in [5..15] or > 15 then property risk is 'high'
+determine property risk: (R11): if construction = 'sticks' and age > 15 then property risk is 'high' R11 can be merged with R10 because these conditions construction: ='sticks' and age: in[5..15] can be combined with construction: ='sticks' and age: >15
+determine property risk: R12: if construction = 'straw' then property risk is 'high'
+determine coverage risk: R1: if peril = 'wolf attack' and type = 'content' then coverage risk is 'low'
+determine coverage risk: (R2): if peril = 'wolf attack' and type = 'medical' then coverage risk is 'medium' R2 can be merged with R3 because these conditions peril: ='wind' and type: ='medical' can be combined with peril: ='wolf attack' and type: ='medical'
+determine coverage risk: R3+R2: if peril = 'wind' or = 'wolf attack' and type = 'medical' or = 'medical' then coverage risk is 'medium'
+determine coverage risk: R4: if peril = 'wind' and type = 'content' then coverage risk is 'high'
+determine coverage risk: R5: if peril = 'wind' and type = 'medical' then coverage risk is 'mediun'
+```
