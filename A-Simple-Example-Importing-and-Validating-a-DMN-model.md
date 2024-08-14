@@ -21,6 +21,7 @@ For example
 * Do we have unnecessary rules
 * Do the tables actually connect (the diagram shows they should, but do they really?)
 * Do the values set by one table actually get tested in other tables?
+
 You can, of course, review the model manually looking for these common errors but its quicker (and more reliable) to automate that process.
 
 # Validating the Model Automatically
