@@ -72,7 +72,7 @@ But is later tested for 'medium' in the Overall Risk table:
 
 ![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
 
-Statement of the Decision Contract 
+## Statement of the Decision Contract 
 This lists the various inputs and values that the decision will respond to. Other values may result in no output.
 ```
 Identifies values of declared inputs that are handled by the decision
