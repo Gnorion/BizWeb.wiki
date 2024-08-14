@@ -75,7 +75,17 @@ But is later tested for 'medium' in the Overall Risk table:
 #### WE CAN ALSO ADD MORE EXAMPLES OF VALIDATION OUTPUT ONCE ALL THE SECTIONS ARE VISIBLE IN THE TABS
 
 ## Testing
-If you test the entre set of tables there are 1728 combinations of values that need to be tested.
+Let's assume that you have fixed all the logical errors in the model and that it is now consistent, complete and contains no unnecessary rules.
+
+The questions still remains: Does it produce the results we expect?
+
+The only way to determine that is to run sample test data through the rules and see if it gives the correct answer.
+
+But, how many test cases are needed and what are they?
+
+At the very least you need to test each rule with all the various values that it might handle
+
+If you test the entire set of tables there are 1728 combinations of values that need to be tested.
 If you test each table separately then you only need to test 79 cases (27+36+12+4)
 Table| Test Cases
 -|-
@@ -150,4 +160,140 @@ determine coverage risk: (R2): if peril = 'wolf attack' and type = 'medical' the
 determine coverage risk: R3+R2: if peril = 'wind' or = 'wolf attack' and type = 'medical' or = 'medical' then coverage risk is 'medium'
 determine coverage risk: R4: if peril = 'wind' and type = 'content' then coverage risk is 'high'
 determine coverage risk: R5: if peril = 'wind' and type = 'medical' then coverage risk is 'mediun'
+```
+
+## APPENDIX 4 DESCRIPTION OF VALIDATION REPORT SECTIONS
+### CONSISTENCY 
+J12 primarily will identify any rules that are in conflict.
+That means two rules may execute under the same conditions and produce different results. 
+Note when working with excel remember that rule 1 is actually row 2 in the spreadsheet (because of the headings)
+It will also highlight any variables tested in rules that never get set (either as a decision input or as the output of a rule) 
+Often this arises due to simple typos in the names and so VV will look for the closest matches. 
+You can use the settings table to control the sensitivity.
+
+### COMPLETENESS
+J10 identifies possible missing rules. 
+This is not necessarily a problem if your decision does not need to deal with those combinations of conditions. 
+However, in general its better design for the decision to return some meaningful response to all possible inputs. 
+Even if its just a message saying "invalid input"
+For numeric and date conditions the Validator will find the missing ranges.
+For string conditions the default behavior is to add "other" to cover any string values you didn't explicitly put in your rules.
+You can change this behavior by adding a table named settings. see https://github.com/Gnorion/BizVR/wiki/Defining-Validator-Settings-as-Decision-Tables
+J19 summarizes and gaps found in the conditions tested - your rules may still be complete even if there are gaps - since there may be rules that don't care about the gap
+You should review the gaps and decide if specific rules are needed.
+
+### REDUNDANCY
+J9 identifies opportunities to reduce the number of rules by showing rules that can be merged. 
+Rules can only be merged when their actions are identical and their conditions can be merged.
+Redundant rules are shown in parenthesis (R1) 
+Potential merged rules are show as (R2+R1)
+Even if they can logically be merged, the business may have legitimate reasons for having two separate rules. 
+In such cases you should ensure that the actions differ in some way. 
+Maybe the two rules have different annotations even though their result is the same.
+
+### ATTRIBUTES
+J13 lists names of attributes that are never used. That is never tested in a rule nor specified as a decision output
+J26 lists names of declared inputs that are never tested. This means that input is either not needed or you have forgotten a rule.
+J27 lists names of declared output attributes that are never set in rule actions. This means they may never get a value.
+J28 lists names of attributes that are tested in rules but never have values set in other rules. Attributes that get their values as inputs are not listed here.
+  
+Note: These may or may not match up with what you have shown on your DRD since in DMN and Excel the DRD and decision tables are not connected in any way.
+
+### INPUT OUTPUT
+J23 lists the attribute names and values that the decision can handle
+J24 lists the attribute names and values that the decision cannot handle - 
+You should write additional rules to deal with these cases (best practice)
+Or you can ensure the decision is never invoked with these values
+Once you add rules to cover those situations they will disappear from the error report.
+
+### VALUES
+This section identifies situations where you have set the value of a variable to one thing but test it later for something else. 
+For example you set Coverage Liability='Medium' in one rule but then test Coverage Liability ='med' in another. 
+It will also do the same if you test for a value but that value is never set in a rule (nor provided as an input)
+J21 lists values or attributes that are set by rule actions that are never tested by other rules. Declared outputs are excluded.
+J22 lists values of attributes that tested in rule conditions but never set in the action of other rules. Declared inputs are excluded.
+
+### RULES
+J16 is just a simple list of the rules expressed as English IF THEN statements. 
+Rules shown in parentheses (R1) indicates the rule is redundant. An explanation is provided to show why it is redundant.
+Rules shown as R1+R2 indicate an opportunity to merge the rules.
+
+### CONSTRAINTS 
+J8 If you have created a "constraints" table and any of your rules test or set values that break any constraint, you will see messages here.
+You will also see a complete list of all the defined constrains by attribute.
+
+### STATISTICS 
+J25 will display some counts of the number of various objects in your decision
+Example
+```
+SUMMARY 
+Number of Errors:                0       problems that may prevent building the decision
+Number of Warnings:              0       problems with the logic of the rules - may still execute - but results may not be correct
+Number of Info:                  0       other issues discovered by the validator
+DECISION 
+Number of Decisions:             1	
+Number of Decision Inputs:       5      formally declared inputs
+Number of Decision Outputs:      2      formally declared outputs
+Number of Rulesets:              4      decision tables
+Number of Functions:             0      functions defined as tables
+Number of Rules:                21	
+Number of Conditions:           34
+Number of Actions:              21
+Number of Constraints:           0      constraints defined as tables - used at validation time to check values tested in rules
+Number of Possible Values:       0      additional values for variables supplied in the form of a possible values table
+Number of Attributes:           10	
+Number of ConditionParts:       40      since a cell may contain a list of values or ranges this is the total number
+PROBLEMS 
+Number of Conflicts:             0
+Number of Missing Rules:         0
+Number of Attributes w Gaps      1
+ONTOLOGY 
+Number of Entities               0     number of business entities defined using entity tables  
+Number of Entity Attributes      0     total number of attributes defined in entity tables
+Number of Associations           0     number of associations between entities
+```
+
+### TEST CASES (not yet available)
+This will list all the test cases necessary to cover every combination of value that is tested in the rules.
+Only those variables that are declared as decision inputs are used (since they are what you need to pass to the decision for execution)
+Test cases will be in json format like this
+```
+{
+"testid": "T104",
+"peril": "other",
+"bankruptcies": 0,
+"years_at_current_address": 6,
+"years_in_business": 5,
+"value": 50001
+},
+```
+### SUMMARY (not yet available)
+Summarizes the state of the decision
+```
+decision *AED05 TLP Complete,Consistent,No Redundancies
+date 2024/06/22 8:32
+executable 	yes
+complete 	yes
+consistent 	yes
+errors 		0
+warnings 	0
+info 		0
+missing rules 	0
+actual rules 	21
+test cases 	108
+unused inputs 	0
+unused outputs 	0
+redundant rules 0
+gaps 		0
+```
+### VOCABULARY (not yet available)
+This will list the attributes used in the decision and give some information about them
+Example
+```
+"name": "bankruptcies",
+"type": "integer",
+"values": ">1, =1, <1",
+"decision input": "yes",
+"is tested": "yes",
+"is set": "no"
 ```
