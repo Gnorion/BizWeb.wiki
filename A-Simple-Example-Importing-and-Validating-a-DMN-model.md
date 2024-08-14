@@ -3,7 +3,7 @@ Suppose you have created this DMN model using any of the available DMN 1.3 model
 
 ![image](https://github.com/user-attachments/assets/eab47943-c7fe-4499-9ef6-7f06170187e4)
 
-Containing decision tables such as this:
+The model has four decision tables, three of which feed the fourth (top level) table which produces the final output:
 
 ## Pricing Tier
 ![image](https://github.com/user-attachments/assets/25f98da4-a471-4ebb-a11d-6ad1b7cae4bd)
