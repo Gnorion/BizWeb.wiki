@@ -86,7 +86,7 @@ construction: = 'brick', = 'sticks', = 'straw'
 age: < 5, > 15, in [5..15]
 prior losses: = 'low', = 'high'
 
-The decision may or may not provide results when the inputs are
+The decision does not guarantee results when the inputs are
 years at current address: = 5
 ```
 
