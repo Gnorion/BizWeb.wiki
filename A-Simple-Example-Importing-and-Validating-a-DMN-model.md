@@ -86,7 +86,9 @@ But, how many test cases are needed and what are they?
 At the very least you need to test each rule with all the various values that it might handle
 
 If you test the entire set of tables there are 1728 combinations of values that need to be tested.
+
 If you test each table separately then you only need to test 79 cases (27+36+12+4)
+
 Table| Test Cases
 -|-
 All Tables | 1728
