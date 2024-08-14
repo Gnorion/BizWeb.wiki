@@ -72,6 +72,24 @@ But is later tested for 'medium' in the Overall Risk table:
 
 ![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
 
+Statement of the Decision Contract 
+This lists the various inputs and values that the decision will respond to. Other values may result in no output.
+```
+Identifies values of declared inputs that are handled by the decision
+peril: = 'wolf attack', = 'wind'
+type: = 'content', = 'medical'
+years in business: >= 5, < 5
+years at current address: > 5, < 5
+bankruptcies: > 1, = 1, < 1
+value: = 'low', = 'high'
+construction: = 'brick', = 'sticks', = 'straw'
+age: < 5, > 15, in [5..15]
+prior losses: = 'low', = 'high'
+
+Identifies any values of the decision inputs that are not tested by the rules
+years at current address: = 5
+```
+
 #### WE CAN ALSO ADD MORE EXAMPLES OF VALIDATION OUTPUT ONCE ALL THE SECTIONS ARE VISIBLE IN THE TABS
 
 ## Testing
