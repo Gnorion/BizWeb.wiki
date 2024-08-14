@@ -25,12 +25,12 @@ For example
 You can, of course, review the model manually looking for these common errors but its quicker (and more reliable) to automate that process.
 
 # Validating the Model Automatically
-To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a test report.
+To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a text report listing possible issues.
 The API call is described separately
 
 You will see a number of sections in the report
 
-### NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"
+#### NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"
 
 ![image](https://github.com/user-attachments/assets/51cb9b8d-d4c5-4f5b-aa6f-0ec05a876014)
 
@@ -72,7 +72,7 @@ But is later tested for 'medium' in the Overall Risk table:
 
 ![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
 
-### WE CAN ALSO ADD MORE EXAMPLES OF VALIDATION OUTPUT ONCE ALL THE SECTIONS ARE VISIBLE IN THE TABS
+#### WE CAN ALSO ADD MORE EXAMPLES OF VALIDATION OUTPUT ONCE ALL THE SECTIONS ARE VISIBLE IN THE TABS
 
 ## Testing
 If you test the entre set of tables there are 1728 combinations of values that need to be tested.
@@ -86,7 +86,8 @@ Customer Risk |12
 Coverage Risk | 4
 
 
-### WE CAN ADD MORE COMPREHENSIVE TEST CASES ONCE WE CAN GENERATE AUTOMATICALLY (NEEDS THE INPUTS)
+#### WE CAN ADD MORE COMPREHENSIVE TEST CASES ONCE WE CAN GENERATE AUTOMATICALLY (NEEDS THE INPUTS)
+
 ## APPENDIX 1 SAMPLE TEST CASES (BY TABLE)
 ### PRICING TIER
 ```
