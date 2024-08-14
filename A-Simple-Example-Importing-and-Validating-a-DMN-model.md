@@ -75,7 +75,7 @@ But is later tested for 'medium' in the Overall Risk table:
 ## Statement of the Decision Contract 
 This lists the various inputs and values that the decision will respond to. Other values may result in no output.
 ```
-Identifies values of declared inputs that are handled by the decision
+The decision hereby agrees to provide results when the inputs are in these ranges
 peril: = 'wolf attack', = 'wind'
 type: = 'content', = 'medical'
 years in business: >= 5, < 5
@@ -86,7 +86,7 @@ construction: = 'brick', = 'sticks', = 'straw'
 age: < 5, > 15, in [5..15]
 prior losses: = 'low', = 'high'
 
-Identifies any values of the decision inputs that are not tested by the rules
+The decision may or may not provide results when the inputs are
 years at current address: = 5
 ```
 
