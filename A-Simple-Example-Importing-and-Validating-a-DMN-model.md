@@ -178,8 +178,8 @@ However, in general its better design for the decision to return some meaningful
 Even if its just a message saying "invalid input"
 For numeric and date conditions the Validator will find the missing ranges.
 For string conditions the default behavior is to add "other" to cover any string values you didn't explicitly put in your rules.
-You can change this behavior by adding a table named settings. see https://github.com/Gnorion/BizVR/wiki/Defining-Validator-Settings-as-Decision-Tables
-J19 summarizes and gaps found in the conditions tested - your rules may still be complete even if there are gaps - since there may be rules that don't care about the gap
+You can change this behavior by adding a table named settings. 
+J19 summarizes any gaps found in the conditions tested - your rules may still be complete even if there are gaps - since there may be rules that don't care about the gap
 You should review the gaps and decide if specific rules are needed.
 
 ### REDUNDANCY
