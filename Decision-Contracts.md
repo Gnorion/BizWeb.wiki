@@ -31,6 +31,6 @@ caller signature:   jsdfhGYRsdh7he%5$jdyGtR
 ```
 
 The "decision contract" would need to work both ways.
-  the caller need to be able to verify that it is calling the correct decision
-  the decision needs to be able to verify that the caller is authorized to invoke the decision
+* the caller need to be able to verify that it is calling the correct decision
+*   the decision needs to be able to verify that the caller is authorized to invoke the decision
  
