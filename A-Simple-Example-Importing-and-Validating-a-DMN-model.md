@@ -15,10 +15,10 @@ Containing decision tables such as this:
 ![image](https://github.com/user-attachments/assets/bb36f1d2-d9da-40eb-b63c-5378ce7e21ab)
 
 # Validating the Model
-Once in BizVR you can run the validator to identify possible issues with the rules.
-You can also use the standalone version of validator and send it your model as DMN or Excel but you won't get all of the functionality of BizVR.
+To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a test report.
+The API call is described separately
 
-You will see a number of tabs at the bottom as follows
+You will see a number of sections in the report
 
 ### NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"
 
