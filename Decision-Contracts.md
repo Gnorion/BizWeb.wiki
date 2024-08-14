@@ -1,5 +1,4 @@
-NEW CONCEPT - THE DECISION CONTRACT
-Here's an idea we might make use of.
+
 When someone invokes a decision they need to provide some inputs. DMN refers to that as the CONTEXT.
  
 But how would a user know what is a valid or invalid context? Do they need to look through the model to figure that out? Or is there some easy way to find out? Currently it appears there is not.
