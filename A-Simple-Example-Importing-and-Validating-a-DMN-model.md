@@ -13,8 +13,17 @@ Containing decision tables such as this:
 ![image](https://github.com/user-attachments/assets/025c6acc-afae-4ef9-b099-756363bb82a0)
 ## Customer Risk
 ![image](https://github.com/user-attachments/assets/bb36f1d2-d9da-40eb-b63c-5378ce7e21ab)
+## Is this a good model?
+The diagram and the rule tables look reasonable. But are there any hidden flaws?
+For example
+* Are there any rules that might produce contradictory results under the same conditions?
+* Have we missed any combinations of conditions?
+* Do we have unnecessary rules
+* Do the tables actually connect (the diagram shows they should, but do they really?)
+* Do the values set by one table actually get tested in other tables?
+You can, of course, review the model manually looking for these common errors but its quicker (and more reliable) to automate that process.
 
-# Validating the Model
+# Validating the Model Automatically
 To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a test report.
 The API call is described separately
 
