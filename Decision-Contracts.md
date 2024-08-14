@@ -26,7 +26,8 @@ The decision does not guarantee results when the inputs are
 years at current address: = 5
 
 date:      2024/08/14 
-signature: rTs8Bfd9NgeYTF3Bfal(d
+decision signature: rTs8Bfd9NgeYTF3Bfal(d
+caller signature:   jsdfhGYRsdh7he%5$jdyGtR
 ```
 
 The "decision contract" would need to work both ways.
