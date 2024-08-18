@@ -319,7 +319,7 @@ Example
 ```
 
 APPENDIX 5 HANDLING CONFLICTS IN RULES WITH CONDITIONS THAT USE EXPRESSIONS RATHER THAN LITERALS
-# A simple Example
+## A simple Example
 In these two rules
 ```
 DT1: R1: if age < 30 then eligible is 'yes'    
@@ -352,7 +352,7 @@ Perhaps that's another business rule they need to write.
 This is just one example of the difficulties associated with detecting conflicts when the rule conditions contains variables and not literals.
  
 
-# A More Complex Example
+## A More Complex Example
 
 Consider these rules (where min, max and threshold are set somewhere else
 ```
@@ -390,3 +390,9 @@ VV will detect:
 Currently Attribute discount is set to 5 by rule R1 and 10 by rule R2. 
 This occurs when total =sum(every amt in collection satisfies age in [0..100]). 
 ```
+
+#APPENDIX 6 A MORE COMPLEX VERSION OF THE TLP MODEL
+![image](https://github.com/user-attachments/assets/bf2a8c20-ece2-4dbb-b9d2-8d4a60dcb1bc)
+
+##Adding an Ontology
+![image](https://github.com/user-attachments/assets/8d539ed1-788f-459d-b723-b6c6a2126cd5)
