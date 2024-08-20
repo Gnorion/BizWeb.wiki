@@ -1,7 +1,9 @@
 Hi James,
 
-Attached is a bit of detail about the DMN validation process we have been working on. 
+Attached is a small example of the DMN validation process we have been working on. 
+
 Let me know if you would like to get into a more detail on this.
+
 Thanks
 
 Mike
