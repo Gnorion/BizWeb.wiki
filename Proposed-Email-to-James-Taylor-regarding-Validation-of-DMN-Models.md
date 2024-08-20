@@ -36,7 +36,6 @@ You can, of course, review the model manually looking for these common errors bu
 
 # Validating the Model Automatically
 To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a json file listing possible issues.
-The API call and json will be shared at step 4.
 
 You will see a number of sections in the report.
 ## Summary Section
