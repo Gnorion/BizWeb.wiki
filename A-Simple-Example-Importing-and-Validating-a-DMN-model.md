@@ -1,5 +1,5 @@
 # A Simple Example Importing and Validating a DMN model
-Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools (see Appendix for a full list of the rules in English as they might have been specified by a business user in a word document)
+Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools (see Appendix for a full list of the rules in English as they might have been specified by a business user in a word document).
 
 ![image](https://github.com/user-attachments/assets/eab47943-c7fe-4499-9ef6-7f06170187e4)
 
@@ -26,9 +26,9 @@ You can, of course, review the model manually looking for these common errors bu
 
 # Validating the Model Automatically
 To validate this model you simply invoke the validation API sending the DMN XML file as input and you will get back a text report listing possible issues.
-The API call is described separately
+The API call is described separately.
 
-You will see a number of sections in the report
+You will see a number of sections in the report.
 
 #### NOTE THIS NEEDS FIXING - THE FIRST "ACTUAL RULES" SHOULD BE "INFO"
 
@@ -46,7 +46,7 @@ determine coverage risk: R3: IF peril = 'wind' and type = 'medical' THEN coverag
 determine coverage risk: R5: IF peril = 'wind' and type = 'medical' THEN coverage risk='mediun'
 ```
 
-If there were any missing rules you might see messages like this in the Completeness tab
+If there were any missing rules you might see messages like this in the Completeness tab.
 ```
 if bankruptcies=1 and years at current address=5 and years in business<5 then result not specified in ruleset determine customer risk (missing rule)
 ```
@@ -86,7 +86,7 @@ construction: = 'brick', = 'sticks', = 'straw'
 age: < 5, > 15, in [5..15]
 prior losses: = 'low', = 'high'
 
-The decision does not guarantee results when the inputs are
+The decision does not guarantee results when the inputs are:
 years at current address: = 5
 ```
 
@@ -101,11 +101,11 @@ The only way to determine that is to run sample test data through the rules and 
 
 But, how many test cases are needed and what are they?
 
-At the very least you need to test each rule with all the various values that it might handle
+At the very least you need to test each rule with all the various values that it might handle.
 
 If you test the entire set of tables there are 1728 combinations of values that need to be tested.
 
-If you test each table separately then you only need to test 79 cases (27+36+12+4)
+If you test each table separately then you only need to test 79 cases (27+36+12+4).
 
 Table| Test Cases
 -|-
@@ -184,54 +184,54 @@ determine coverage risk: R5: if peril = 'wind' and type = 'medical' then coverag
 
 ## APPENDIX 4 DESCRIPTION OF VALIDATION REPORT SECTIONS
 ### CONSISTENCY 
-J12 primarily will identify any rules that are in conflict.
+* J12 primarily will identify any rules that are in conflict.
 That means two rules may execute under the same conditions and produce different results. 
-Note when working with excel remember that rule 1 is actually row 2 in the spreadsheet (because of the headings)
-It will also highlight any variables tested in rules that never get set (either as a decision input or as the output of a rule) 
+Note when working with excel remember that rule 1 is actually row 2 in the spreadsheet (because of the headings).
+It will also highlight any variables tested in rules that never get set (either as a decision input or as the output of a rule). 
 Often this arises due to simple typos in the names and so VV will look for the closest matches. 
 You can use the settings table to control the sensitivity.
 
 ### COMPLETENESS
-J10 identifies possible missing rules. 
+* J10 identifies possible missing rules. 
 This is not necessarily a problem if your decision does not need to deal with those combinations of conditions. 
 However, in general its better design for the decision to return some meaningful response to all possible inputs. 
-Even if its just a message saying "invalid input"
+Even if its just a message saying "invalid input".
 For numeric and date conditions the Validator will find the missing ranges.
 For string conditions the default behavior is to add "other" to cover any string values you didn't explicitly put in your rules.
 You can change this behavior by adding a table named settings. 
-J19 summarizes any gaps found in the conditions tested - your rules may still be complete even if there are gaps - since there may be rules that don't care about the gap
+* J19 summarizes any gaps found in the conditions tested - your rules may still be complete even if there are gaps - since there may be rules that don't care about the gap.
 You should review the gaps and decide if specific rules are needed.
 
 ### REDUNDANCY
-J9 identifies opportunities to reduce the number of rules by showing rules that can be merged. 
+* J9 identifies opportunities to reduce the number of rules by showing rules that can be merged. 
 Rules can only be merged when their actions are identical and their conditions can be merged.
-Redundant rules are shown in parenthesis (R1) 
-Potential merged rules are show as (R2+R1)
+Redundant rules are shown in parenthesis (R1). 
+Potential merged rules are show as (R2+R1).
 Even if they can logically be merged, the business may have legitimate reasons for having two separate rules. 
 In such cases you should ensure that the actions differ in some way. 
 Maybe the two rules have different annotations even though their result is the same.
 
 ### ATTRIBUTES
-J13 lists names of attributes that are never used. That is never tested in a rule nor specified as a decision output
-J26 lists names of declared inputs that are never tested. This means that input is either not needed or you have forgotten a rule.
-J27 lists names of declared output attributes that are never set in rule actions. This means they may never get a value.
-J28 lists names of attributes that are tested in rules but never have values set in other rules. Attributes that get their values as inputs are not listed here.
+* J13 lists names of attributes that are never used. That is never tested in a rule nor specified as a decision output
+* J26 lists names of declared inputs that are never tested. This means that input is either not needed or you have forgotten a rule.
+* J27 lists names of declared output attributes that are never set in rule actions. This means they may never get a value.
+* J28 lists names of attributes that are tested in rules but never have values set in other rules. Attributes that get their values as inputs are not listed here.
   
 Note: These may or may not match up with what you have shown on your DRD since in DMN and Excel the DRD and decision tables are not connected in any way.
 
 ### INPUT OUTPUT
-J23 lists the attribute names and values that the decision can handle
-J24 lists the attribute names and values that the decision cannot handle - 
-You should write additional rules to deal with these cases (best practice)
-Or you can ensure the decision is never invoked with these values
+* J23 lists the attribute names and values that the decision can handle.
+* J24 lists the attribute names and values that the decision cannot handle.
+You should write additional rules to deal with these cases (best practice).
+Or you can ensure the decision is never invoked with these values.
 Once you add rules to cover those situations they will disappear from the error report.
 
 ### VALUES
 This section identifies situations where you have set the value of a variable to one thing but test it later for something else. 
 For example you set Coverage Liability='Medium' in one rule but then test Coverage Liability ='med' in another. 
-It will also do the same if you test for a value but that value is never set in a rule (nor provided as an input)
-J21 lists values or attributes that are set by rule actions that are never tested by other rules. Declared outputs are excluded.
-J22 lists values of attributes that tested in rule conditions but never set in the action of other rules. Declared inputs are excluded.
+It will also do the same if you test for a value but that value is never set in a rule (nor provided as an input).
+* J21 lists values or attributes that are set by rule actions that are never tested by other rules. Declared outputs are excluded.
+* J22 lists values of attributes that tested in rule conditions but never set in the action of other rules. Declared inputs are excluded.
 
 ### RULES
 J16 is just a simple list of the rules expressed as English IF THEN statements. 
@@ -239,11 +239,11 @@ Rules shown in parentheses (R1) indicates the rule is redundant. An explanation 
 Rules shown as R1+R2 indicate an opportunity to merge the rules.
 
 ### CONSTRAINTS 
-J8 If you have created a "constraints" table and any of your rules test or set values that break any constraint, you will see messages here.
+* J8 If you have created a "constraints" table and any of your rules test or set values that break any constraint, you will see messages here.
 You will also see a complete list of all the defined constrains by attribute.
 
 ### STATISTICS 
-J25 will display some counts of the number of various objects in your decision
+* J25 will display some counts of the number of various objects in your decision.
 Example
 ```
 SUMMARY 
@@ -275,8 +275,8 @@ Number of Associations           0     number of associations between entities
 
 ### TEST CASES (not yet available)
 This will list all the test cases necessary to cover every combination of value that is tested in the rules.
-Only those variables that are declared as decision inputs are used (since they are what you need to pass to the decision for execution)
-Test cases will be in json format like this
+Only those variables that are declared as decision inputs are used (since they are what you need to pass to the decision for execution).
+Test cases will be in json format like this:
 ```
 {
 "testid": "T104",
@@ -288,7 +288,7 @@ Test cases will be in json format like this
 },
 ```
 ### SUMMARY (not yet available)
-Summarizes the state of the decision
+Summarizes the state of the decision.
 ```
 decision *AED05 TLP Complete,Consistent,No Redundancies
 date 2024/06/22 8:32
@@ -307,8 +307,8 @@ redundant rules 0
 gaps 		0
 ```
 ### VOCABULARY (not yet available)
-This will list the attributes used in the decision and give some information about them
-Example
+This will list the attributes used in the decision and give some information about them.
+Example:
 ```
 "name": "bankruptcies",
 "type": "integer",
@@ -320,7 +320,7 @@ Example
 
 APPENDIX 5 HANDLING CONFLICTS IN RULES WITH CONDITIONS THAT USE EXPRESSIONS RATHER THAN LITERALS
 ## A simple Example
-In these two rules
+In these two rules:
 ```
 DT1: R1: if age < 30 then eligible is 'yes'    
 DT1: R2: if age > 20 then eligible is 'no' 
@@ -335,7 +335,7 @@ DT1: R2: if age > maximum then eligible is 'no'
 ```
 at first glance you would think these two rules do not overlap, right?
  
-However note that the rules are comparing two variables (whose values won't get assigned until the rules are actually executing)
+However, note that the rules are comparing two variables (whose values won't get assigned until the rules are actually executing).
 What if during execution age=25, maximum=20 and minimum=30? then we'd have a conflict.
  
 But Validation takes place long before the rules actually get executed so we won't have actual values to compare.
@@ -351,10 +351,9 @@ Perhaps that's another business rule they need to write.
  
 This is just one example of the difficulties associated with detecting conflicts when the rule conditions contains variables and not literals.
  
-
 ## A More Complex Example
 
-Consider these rules (where min, max and threshold are set somewhere else
+Consider these rules (where min, max and threshold are set somewhere else):
 ```
 R1: IF age in [min..max] THEN exemption='yes'
 R2: IF age < threshold THEN exemption='no'
@@ -372,7 +371,7 @@ VV observes:
 Attribute exemption can be set to 'yes' by rule R1 and 'no' by rule R2. 
 This can occur when age<threshold and age in [min..max].
 
-There is no conflict when threshold<min or age>=max
+There is no conflict when threshold<min or age>=max.
 
 Check to make sure any values you set do not cause a conflict.
 ```
@@ -380,7 +379,7 @@ Check to make sure any values you set do not cause a conflict.
 
 This conflict detection should work no matter how complex the expressions.
 
-For example in these rules
+For example in these rules:
 ```
 R1: IF total <= sum(every amt in collection satisfies age in [0..100]) THEN discount=5
 R2: IF total >= sum(every amt in collection satisfies age in [0..100]) THEN discount=10
