@@ -1,17 +1,10 @@
 Hi James,
 
 Attached is a bit of detail about the DMN validation process we have been working on. 
-I propose we proceed in the following steps, each one conditional on us both perceiving joint value from the prior step.
+Let me know if you would like to get into a more detail on this.
+Thanks
 
-**Step 1** Our example for your review. A simple DMN model with a few deliberate errors and some of the analysis done by the validation process (attached)
-
-**Step 2** Sign mutual NDAs
-
-**Step 3** You send us some samples of your DMN models for us to validate and we'll send back the results for review
-
-**Step 4** We will then set up access to the API so you can run your own models and get back the json formatted output directly
- 
-**Step 5** Negotiations for licensing if appropriate.
+Mike
 
 # A Simple Example Importing and Validating a DMN model
 Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools 
@@ -44,25 +37,26 @@ To validate this model you simply invoke the validation API sending the DMN XML 
 The API call and json will be shared at step 4.
 
 You will see a number of sections in the report.
-
+## Summary Section
+The first is an overall summary:
 ```
-decision *AED05 TLP Complete, Consistent, No Redundancies
-date 2024/06/22 8:32
-executable 	yes
-complete 	yes
-consistent 	yes
-errors 		0
-warnings 	0
-info 		0
-missing rules 	0
-actual rules 	21
-test cases 	108
-unused inputs 	0
-unused outputs 	0
-redundant rules 0
-gaps 		0
+	"decision": "TLP",
+	"date": "2024/08/20 20:55",
+	"executable": "no",
+	"complete": "no",
+	"consistent": "no",
+	"errors": 1,
+	"warnings": 67,
+	"info": 0,
+	"actual rules": 28,
+	"missing rules": 13,
+	"test cases": 0,
+	"unused inputs": 9,
+	"unused outputs": 0,
+	"gaps": 1,
+	"redundant rules": 3,
 ```
-
+## Consistency Section
 Under the consistency tab you may find warnings about conflicting rules. For example
 ```
 W026 WARN: Action value conflict between R3 and R5
@@ -74,12 +68,12 @@ Review these conditions and either
 determine coverage risk: R3: IF peril = 'wind' and type = 'medical' THEN coverage risk='medium'
 determine coverage risk: R5: IF peril = 'wind' and type = 'medical' THEN coverage risk='mediun'
 ```
-
+## Missing Rules Section
 If there were any missing rules you might see messages like this in the Completeness tab.
 ```
 if bankruptcies=1 and years at current address=5 and years in business<5 then result not specified in ruleset determine customer risk (missing rule)
 ```
-
+## Redundant Rules Section
 The redundancies tab will tell you if there are any rules that can be merged. The messages will look like this:
 ```
 Property Risk: (R1): if property.age < 5 and property.construction = 'brick' and property.losses = 'low' then property.risk is 'low' 
@@ -87,6 +81,7 @@ R1 can be merged with R4 because these conditions
 property.age: <5 and property.construction: ='brick' and property.losses: ='high' 
 can be combined with property.age: <5 and property.construction: ='brick' and property.losses: ='low'
 ```
+## Mismatched Values Section
 If you have mistyped the values set in one place and tested in another, the validator will alert you with messages like this:
 ```
 Identifies any values that are set in rule actions but are never tested in any rule conditions
@@ -101,7 +96,7 @@ But is later tested for 'medium' in the Overall Risk table:
 
 ![image](https://github.com/user-attachments/assets/6803e5c2-ad08-44f3-a06b-9f1060a22e0e)
 
-## Statement of the Decision Contract 
+## Inputs/Outputs Section (Statement of the Decision Contract) 
 This lists the various inputs and values that the decision will respond to. Other values may result in no output.
 ```
 The decision hereby agrees to provide results when the inputs are in these ranges
