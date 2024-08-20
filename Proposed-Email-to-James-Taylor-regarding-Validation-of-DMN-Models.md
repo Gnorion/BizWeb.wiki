@@ -2,7 +2,7 @@ Hi James,
 
 Attached is a small example of the DMN validation process we have been working on. 
 
-Let me know if you would like to get into a more detail on this.
+If you'd like to try this on one of your own DMN models, just send me the XML file and I'll run it through the validator and send back the results.
 
 Thanks
 
