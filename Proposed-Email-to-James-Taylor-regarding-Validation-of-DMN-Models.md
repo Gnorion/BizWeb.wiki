@@ -9,7 +9,7 @@ Thanks
 Mike
 
 # A Simple Example Importing and Validating a DMN model
-Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools 
+Suppose you have created this DMN model using any of the available DMN 1.3 modeling tools (this one was created using Camunda Modeler)
 
 ![image](https://github.com/user-attachments/assets/eab47943-c7fe-4499-9ef6-7f06170187e4)
 
