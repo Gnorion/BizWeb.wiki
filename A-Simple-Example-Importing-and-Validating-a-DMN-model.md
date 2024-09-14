@@ -390,8 +390,8 @@ Currently Attribute discount is set to 5 by rule R1 and 10 by rule R2.
 This occurs when total =sum(every amt in collection satisfies age in [0..100]). 
 ```
 
-#APPENDIX 6 A MORE COMPLEX VERSION OF THE TLP MODEL
+# APPENDIX 6 A MORE COMPLEX VERSION OF THE TLP MODEL
 ![image](https://github.com/user-attachments/assets/bf2a8c20-ece2-4dbb-b9d2-8d4a60dcb1bc)
 
-##Adding an Ontology
+## APPENDIX 7 ADDING AN ONTOLOGY TO THE MODEL
 ![image](https://github.com/user-attachments/assets/8d539ed1-788f-459d-b723-b6c6a2126cd5)
