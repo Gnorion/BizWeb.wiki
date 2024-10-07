@@ -4,6 +4,7 @@ Welcome to the BizWeb wiki!
 * [[Business Decisions]]
 * [[Decision Tables]]
 * [[Logical Correctness]]
+* [[Testing Decisions]]
 * [[Deploy Decisions]]
 * [[Execute Decisions]]
 * [[Monitor Decisions]]
