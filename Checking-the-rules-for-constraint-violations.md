@@ -1,5 +1,5 @@
 # Checking the rules for constraint violations 
-BizVR allows you to define constraints on the values that variables may take. These constraints are used at design time to check if you have written any rules that might break a constraint either by testing a value that is not allowed or by setting a value that is not allowed.
+The validation engine allows you to define constraints on the values that variables may take. These constraints are used at design time to check if you have written any rules that might break a constraint either by testing a value that is not allowed or by setting a value that is not allowed.
 This differs from actual business rules that you might write to check the values of variables - those rules are only effective at execution time. You might use both techniques in a decision model.
 Here's an example:
 
