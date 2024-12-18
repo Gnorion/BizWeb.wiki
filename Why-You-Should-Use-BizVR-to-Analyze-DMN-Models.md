@@ -31,7 +31,7 @@ However, just because you draw an arrow from one box to another does not mean th
 
 If you look closely at the table for Calculate Average Score you can see that the table is testing an input named "filtered_score" yet the expression is operating on a variable named "filtered_scores". As a result this will never execute properly.
 
-Fortunately if you analyzes the model with the Validator it will tell you (among other things) that:
+Fortunately if you analyze the model with the Validator it will tell you (among other things) that:
 
 ![image](https://github.com/Gnorion/BizVR/assets/116698180/89b87d48-f218-4bba-8303-de2e97fd3078)
 
